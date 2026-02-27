@@ -1,0 +1,123 @@
+// Before use:
+// 1. Replace "YOUR_BACKGROUND_IMAGE_URL" with the URL of the image that should be to the right.
+// 2. Replace "YOUR_FOREGROUND_IMAGE_URL" with the URL of the image that should be to the left.
+// 3. Change all instances of "containerX" to a unique (important that its unique lol) class name to avoid conflicts with other elements on the page.
+// 4. Adjust the aspect ratio in the CSS if your images have a different ratio than 16:9 (Both at L:21 and L:109)
+// 5. You might have to define a jquery version, but sqsp should take care of that
+
+
+<div class='containerX'>
+    <div class='img background-img'></div>
+    <div class='img foreground-img'></div>
+    <input type="range" min="1" max="100" value="50" class="slider" name='slider' id="sliderX">
+    <div class='slider-button'></div>
+</div>
+<style>
+  .containerX {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 2px solid white;
+    margin: 0 auto;
+  }
+  .containerX .img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+  }
+  .containerX .background-img {
+    background-image: url("YOUR_BACKGROUND_IMAGE_URL");
+  }
+  .containerX .foreground-img {
+    background-image: url("YOUR_FOREGROUND_IMAGE_URL");
+    width: 50%;
+  }
+  .containerX .slider {
+    position: absolute;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 100%;
+    background: rgba(242, 242, 242, 0.3);
+    outline: none;
+    margin: 0;
+    transition: all 0.2s;
+    z-index: 2;
+  }
+  .containerX .slider:hover {
+    background: rgba(242, 242, 242, 0.1);
+  }
+  .containerX .slider::-webkit-slider-runnable-track {
+    height: 100%;
+    background: rgba(255, 255, 255, 0);
+  }
+  .containerX .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 6px;
+    height: 100%;
+    background: white;
+    cursor: pointer;
+    z-index: 3;
+  }
+  .containerX .slider::-moz-range-thumb {
+    width: 6px;
+    height: 100%;
+    background: white;
+    cursor: pointer;
+    z-index: 3;
+  }
+  .containerX .slider-button {
+    pointer-events: none;
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: white;
+    left: calc(50% - 18px);
+    top: calc(50% - 18px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+  }
+  .containerX .slider-button:after {
+    content: "";
+    padding: 3px;
+    display: inline-block;
+    border: solid #5D5D5D;
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+  }
+  .containerX .slider-button:before {
+    content: "";
+    padding: 3px;
+    display: inline-block;
+    border: solid #5D5D5D;
+    border-width: 0 2px 2px 0;
+    transform: rotate(135deg);
+  }
+  @media (max-width: 768px) {
+    .containerX {
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+    .containerX .slider::-webkit-slider-thumb,
+    .containerX .slider::-moz-range-thumb {
+      height: 50px;
+    }
+  }
+</style>
+<script>
+  $("#sliderX", ".containerX").on("input change", (e) => {
+    const sliderPos = e.target.value;
+    $('.containerX .foreground-img').css('width', `${sliderPos}%`)
+    $('.containerX .slider-button').css('left', `calc(${sliderPos}% - 18px)`)
+  });
+</script>
