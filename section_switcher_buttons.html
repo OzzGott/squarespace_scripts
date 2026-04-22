@@ -1,0 +1,39 @@
+//this script will make sections visible one at a time.
+//remember to add "<div class="cbsc hide-section XYZ-section"></div>" to each section and set the href of the buttons to #XYZ
+
+<script>
+$(document).ready(function() {
+$('section.page-section').each(function(){
+    var layclass = $(this).find('.code-block .cbsc').attr('class');
+    console.log(layclass);
+    $(this).addClass(layclass);
+});
+
+
+$('a[href="#XYZ"]').click(function(){
+      $('.XYZ-section').addClass('show-section').removeClass('hide-section');
+    $('section.cbsc:not(.XYZ-section)').removeClass('show-section').addClass('hide-section');
+  });
+  $('a[href="#ABC"]').click(function(){
+      $('.ABC-section').addClass('show-section').removeClass('hide-section');
+    $('section.cbsc:not(.ABC-section)').removeClass('show-section').addClass('hide-section');   
+  });
+  $('a[href="#FGH"]').click(function(){
+      $('.FGH-section').addClass('show-section').removeClass('hide-section');
+    $('section.cbsc:not(.FGH-section)').removeClass('show-section').addClass('hide-section');  
+  });
+});
+</script>
+<style>
+  section.page-section.hide-section {
+      display: none !important;
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0s, opacity 0.5s linear;
+  }
+  section.page-section.show-section {
+      display: block !important;
+      visibility: visible;
+      opacity: 1;
+  }
+</style>
